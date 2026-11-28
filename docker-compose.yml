@@ -7,5 +7,5 @@ services:
         # automatiquement) pour les styles Positron / Dark Matter. Laisser vide sinon.
         VITE_CARTO_API_KEY: ${VITE_CARTO_API_KEY:-}
     ports:
-      - "8080:80"
+      - "3107:80"
     restart: unless-stopped

@@ -77,7 +77,7 @@ npm run dev
 # Optionnel : clef CARTO dans un .env à la racine (compose la lit automatiquement)
 # VITE_CARTO_API_KEY=...
 docker compose up --build -d
-# l'app est servie sur http://localhost:8080
+# l'app est servie sur http://localhost:3107
 ```
 
 - `Dockerfile` multi-stage : build Vite (Node 22) puis image nginx:alpine qui sert `dist/`
