@@ -71,6 +71,23 @@ npm install
 npm run dev
 ```
 
+## Déploiement avec Docker Compose
+
+```bash
+# Optionnel : clef CARTO dans un .env à la racine (compose la lit automatiquement)
+# VITE_CARTO_API_KEY=...
+docker compose up --build -d
+# l'app est servie sur http://localhost:8080
+```
+
+- `Dockerfile` multi-stage : build Vite (Node 22) puis image nginx:alpine qui sert `dist/`
+  (avec fallback SPA et cache sur `/assets/`).
+- `public/data/points.json` est embarqué dans l'image (servi sur `/data/points.json`) :
+  pour changer les données en production, modifiez le fichier puis `docker compose up --build -d`.
+- La clef CARTO est injectée au **build** via l'argument `VITE_CARTO_API_KEY`
+  (variable d'environnement ou `.env` lu par compose).
+- La CI construit aussi l'image Docker à chaque push (job `docker`).
+
 Build : `npm run build`, aperçu : `npm run preview`. CI GitHub Actions : `npm ci && npm run build`.
 
 ## Structure

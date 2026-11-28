@@ -1,0 +1,11 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        # Renseignez VITE_CARTO_API_KEY dans un fichier .env à la racine (compose le lit
+        # automatiquement) pour les styles Positron / Dark Matter. Laisser vide sinon.
+        VITE_CARTO_API_KEY: ${VITE_CARTO_API_KEY:-}
+    ports:
+      - "8080:80"
+    restart: unless-stopped
